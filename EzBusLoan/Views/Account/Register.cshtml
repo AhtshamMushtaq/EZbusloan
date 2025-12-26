@@ -1,0 +1,108 @@
+﻿@model EzBusLoan.Models.RegisterViewModel
+@{
+    ViewBag.Title = "Register";
+}
+
+
+
+@*@using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+    <h4>Create a new account.</h4>
+    <hr />
+    @Html.ValidationSummary("", new { @class = "text-danger" })
+    <div class="form-group">
+        @Html.LabelFor(m => m.Email, new { @class = "col-md-2 control-label" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.Password, new { @class = "col-md-2 control-label" })
+        <div class="col-md-10">
+            @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.ConfirmPassword, new { @class = "col-md-2 control-label" })
+        <div class="col-md-10">
+            @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <input type="submit" class="btn btn-default" value="Register" />
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")}*@
+<div id="RegistrationContainer">
+    <div class="container">
+        <!--/Headline Center v2-->
+
+
+
+        <div class="row margin-bottom-60" style="margin-top: 60px;">
+            <div class="col-sm-4">
+                <a onclick="LoadSellerPartial()">
+                    <div class="service-block-v1 md-margin-bottom-50" style=" background-color: #16b9cc;">
+
+                        <h3 class="title-v3-bg text-uppercase">I am seller</h3>
+
+                        <p class="text-uppercase color-white" href="#">I want to sell something</p>
+                    </div>
+                </a>
+            </div>
+
+
+            
+            <div class="col-sm-4">
+                <a onclick="LoadBuyerPartial()">
+                    <div class="service-block-v1 md-margin-bottom-50" style=" background-color: #16b9cc;">
+
+                        <h3 class="title-v3-bg text-uppercase">I am buyer</h3>
+
+                        <p class="text-uppercase color-white" href="#">Want to Buy Something</p>
+                    </div>
+                </a>
+            </div>
+            
+
+            <div class="col-sm-4">
+                <a onclick="LoadLendorPartial()">
+                    <div class="service-block-v1 md-margin-bottom-50" style=" background-color: #16b9cc;">
+
+                        <h3 class="title-v3-bg text-uppercase">I am lendor</h3>
+
+                        <p class="text-uppercase color-white" href="#">Read More</p>
+                    </div>
+                </a>
+            </div>
+        </div><!--/row-->
+        </div>
+    </div>
+
+<script>
+    function LoadSellerPartial() {
+        //alert('hhaha');
+        debugger;
+        $("#RegistrationContainer").load('@Url.Action("Seller_Registration", "Account")');
+        @*<div id="sellerArea" style="display:none">
+            @Html.Partial("_PartialSellerRegistration")
+        </div>*@
+    }
+    function LoadBuyerPartial() {
+        //alert('hhaha');
+        debugger;
+        $("#RegistrationContainer").load('@Url.Action("Buyer_Registration", "Account")');
+        
+    }
+    function LoadLendorPartial() {
+        //alert('hhaha');
+        debugger;
+        $("#RegistrationContainer").load('@Url.Action("Lendor_Registration", "Account")');
+
+    }
+</script>

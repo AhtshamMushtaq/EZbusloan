@@ -1,0 +1,908 @@
+﻿@model EzBusLoan.Models.RegisterViewModel
+<div class="wrapper">
+
+
+    <div class="container">
+        <div id="sucessMessageContainer">
+
+            <div class="row margin-top-20">
+                <div class="form-group">
+                    <div class="col-xs-12 padding-top-20" style=" background-color: #eee;">
+                        <ul class="nav nav-pills nav-justified thumbnail setup-panel">
+                            <li class="active">
+                                <a href="#step-1">
+                                    <h4 class="list-group-item-heading">Profile</h4>
+                                    <p class="list-group-item-text"></p>
+                                </a>
+                            </li>
+                            <li class="disabled">
+                                <a href="#step-2">
+                                    <h4 class="list-group-item-heading">Loan Application</h4>
+                                    <p class="list-group-item-text"></p>
+                                </a>
+                            </li>
+                            <li class="disabled">
+                                <a href="#step-3">
+                                    <h4 class="list-group-item-heading">Vehicle Details</h4>
+                                    <p class="list-group-item-text"></p>
+                                </a>
+                            </li>
+                            <li class="disabled">
+                                <a href="#step-4">
+                                    <h4 class="list-group-item-heading">Extras</h4>
+                                    <p class="list-group-item-text"></p>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { enctype = "multipart/form-data", @class = "sky-form contact-style", role = "form", @id = "BuyerRegForm" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div id="errorsValidation">
+
+                </div>
+
+                <div class="row setup-content" id="step-1">
+                    <div class="col-xs-12">
+                        <div class="col-md-12 well text-center">
+
+
+                            <div class="col-md-6 mb-margin-bottom-30 col-centered">
+                                <input type="hidden" name="UserRole" id="UserRole" value="Buyer" />
+
+
+
+                                <fieldset class="no-padding">
+                                    <label></label>
+                                    <div class="row sky-space-20">
+                                        <div class="col-md-12">
+                                            <div>
+                                                @Html.TextBoxFor(m => m.FirstName, new { @placeholder = "User Name*", @id = "name", @class = "form-control" })
+                                                @*<input type="text" placeholder="User Name*" name="name" id="name" class="form-control">*@
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <label></label>
+                                    <div class="row sky-space-20">
+                                        <div class="col-md-12">
+                                            <div>
+                                                @Html.TextBoxFor(m => m.Email, new { @placeholder = "Email*", @id = "email", @class = "form-control", })
+                                                @*<input type="text" placeholder="Email*" name="email" id="email" class="form-control">*@
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <label></label>
+                                    <div class="row sky-space-20">
+                                        <div class="col-md-12 ">
+                                            <div>
+                                                @Html.PasswordFor(m => m.Password, new { @placeholder = "Password*", @type = "password", @class = "form-control" })
+                                                @*<input type="text" placeholder="Password*" name="email" id="email" class="form-control">*@
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <label></label>
+                                    <div class="row sky-space-20">
+                                        <div class="col-md-12 ">
+                                            <div>
+                                                @Html.PasswordFor(m => m.ConfirmPassword, new { @placeholder = "Confirm Password*", @type = "password", @class = "form-control" })
+                                                @*<input type="text" placeholder="Confirm Password*" name="email" id="email" class="form-control">*@
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+
+                            </div>
+
+
+
+                            <button id="activate-step-2" class="btn btn-primary btn-lg" style=" margin-top: 20px;">Next</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row setup-content" id="step-2">
+                    <div class="col-xs-12">
+                        <div class="col-md-12 well text-center">
+
+                            <div class="container content">
+                                <div class="row">
+                                    <div class="col-md-12 col-centered col-md-offset-3 col-sm-8 col-sm-offset-2">
+                                        <form class="reg-page">
+                                            <div class="reg-header">
+                                                <h2 style=" margin-bottom: 20px;">APPLICANT DATA</h2>
+                                            </div>
+
+
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    @Html.TextBoxFor(x => x.LegalCompName, new { @placeholder = "Legal Company NAME", @class = "form-control margin-bottom-20" })
+                                                    @*<input type="password" placeholder="Legal Company NAME" class="form-control margin-bottom-20">*@
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    @Html.TextBoxFor(x => x.TradeStyle, new { @placeholder = "Trade Style (DBA)", @class = "form-control margin-bottom-20" })
+                                                    @*<input type="password" placeholder="Trade Style (DBA)" class="form-control margin-bottom-20">*@
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    @Html.TextBoxFor(x => x.YearEstablished, new { @placeholder = "Year Established", @class = "form-control margin-bottom-20" })
+                                                    @*<input type="password" placeholder="Year Established" class="form-control margin-bottom-20">*@
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    @Html.TextBoxFor(x => x.FedralTextIdNumber, new { @placeholder = "Federal Tax ID Number", @class = "form-control margin-bottom-20" })
+                                                    @*<input type="password" placeholder="Federal Tax ID Number" class="form-control margin-bottom-20">*@
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    @Html.TextBoxFor(x => x.LAAddress, new { @placeholder = "Address", @class = "form-control margin-bottom-20" })
+                                                    @*<input type="password" placeholder="Address" class="form-control margin-bottom-20">*@
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    @Html.TextBoxFor(x => x.LACity, new { @placeholder = "City", @class = "form-control margin-bottom-20" })
+                                                    @*<input type="password" placeholder="City" class="form-control margin-bottom-20">*@
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    @Html.TextBoxFor(x => x.LAState, new { @placeholder = "State", @class = "form-control margin-bottom-20" })
+                                                    @*<input type="password" placeholder="State" class="form-control margin-bottom-20">*@
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    @Html.TextBoxFor(x => x.LAZipCode, new { @placeholder = "Zip Code", @class = "form-control margin-bottom-20" })
+                                                    @*<input type="password" placeholder="Zip Code" class="form-control margin-bottom-20">*@
+                                                </div>
+                                                <div class="col-sm-2">
+                                                    @Html.TextBoxFor(x => x.LACountry, new { @placeholder = "Country", @class = "form-control margin-bottom-20" })
+                                                    @*<input type="password" placeholder="County" class="form-control margin-bottom-20">*@
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    @Html.TextBoxFor(x => x.PersonToContact, new { @placeholder = "Person to Contact", @class = "form-control margin-bottom-20" })
+                                                    @*<input type="password" placeholder="Person to Contact" class="form-control margin-bottom-20">*@
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    @Html.TextBoxFor(x => x.BussniesTelephone, new { @placeholder = "Business Telephone #", @class = "form-control margin-bottom-20" })
+                                                    @*<input type="password" placeholder="Business Telephone #" class="form-control margin-bottom-20">*@
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    @Html.TextBoxFor(x => x.BusinesFax, new { @placeholder = "Business Fax #", @class = "form-control margin-bottom-20" })
+                                                    @*<input type="password" placeholder="Business Fax #" class="form-control margin-bottom-20">*@
+                                                </div>
+
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <p>Entity Type (Check One Box)</p>
+                                                </div>
+                                                <div class="col-sm-12">
+                                                    <div class="col-sm-2">
+                                                        <label>
+
+                                                            <input name="EntityType[]" type="checkbox"> Corporation
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-sm-2">
+                                                        <label>
+                                                            <input name="EntityType[]" type="checkbox"> Partnership
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-sm-2">
+                                                        <label>
+                                                            <input name="EntityType[]" type="checkbox"> Proprietorship
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-sm-2">
+                                                        <label>
+                                                            <input name="EntityType[]" type="checkbox"> LLC
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-sm-2">
+                                                        <label>
+                                                            <input name="EntityType[]" type="checkbox"> C Corp.
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-sm-2">
+                                                        <label>
+                                                            <input name="EntityType[]" type="checkbox"> S Corp.
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+
+                                                <div class="col-sm-12" style=" margin-top: 12px;">
+                                                    <p>Current Fleet Size</p>
+                                                </div>
+                                                <div class="col-sm-12">
+                                                    <div class="col-sm-2">
+
+                                                        <input type="password" placeholder="Coaches" class="form-control margin-bottom-20">
+                                                    </div>
+                                                    <div class="col-sm-2">
+
+                                                        <input type="password" placeholder="Shuttles/vans" class="form-control margin-bottom-20">
+                                                    </div>
+                                                    <div class="col-sm-2">
+
+                                                        <input type="password" placeholder="School Buses" class="form-control margin-bottom-20">
+                                                    </div>
+                                                    <div class="col-sm-2">
+
+                                                        <input type="password" placeholder="Lime's" class="form-control margin-bottom-20">
+                                                    </div>
+                                                    <div class="col-sm-2">
+
+                                                        <input type="password" placeholder="others" class="form-control margin-bottom-20">
+                                                    </div>
+                                                    <div class="col-sm-2">
+
+                                                        <input type="password" placeholder="Federal Tax ID Number" class="form-control margin-bottom-20">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <textarea rows="8" name="message" id="message" placeholder="List Affiliated Companies Or Subsidaries" class="form-control"></textarea>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="container content">
+                                <div class="row">
+                                    <div class="col-md-12 col-centered col-md-offset-3 col-sm-8 col-sm-offset-2">
+                                        <form class="reg-page">
+                                            <div class="reg-header">
+                                                <h2 style=" margin-bottom: 20px;">PARTNERS, GUARANTORS AND PRINCIPALS</h2>
+                                            </div>
+
+
+                                            <div class="row">
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="1. Principal Owner" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="1% Ownership" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Title" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Social Scurity Number" class="form-control margin-bottom-20">
+                                                </div>
+                                            </div>
+
+                                            <div class="row" style=" margin-bottom: 20px;">
+                                                <div class="col-sm-4">
+
+                                                    <input type="password" placeholder="Address" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-2">
+
+                                                    <input type="password" placeholder="City" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-2">
+
+                                                    <input type="password" placeholder="State" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-4">
+
+                                                    <input type="password" placeholder="Zip Code" class="form-control margin-bottom-20">
+                                                </div>
+
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="2. Principal Owner" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="1% Ownership" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Title" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Social Scurity Number" class="form-control margin-bottom-20">
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-sm-4">
+
+                                                    <input type="password" placeholder="Address" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-2">
+
+                                                    <input type="password" placeholder="City" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-2">
+
+                                                    <input type="password" placeholder="State" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-4">
+
+                                                    <input type="password" placeholder="Zip Code" class="form-control margin-bottom-20">
+                                                </div>
+
+                                            </div>
+
+
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="container content">
+                                <div class="row">
+                                    <div class="col-md-12 col-centered col-md-offset-3 col-sm-8 col-sm-offset-2">
+                                        <form class="reg-page">
+                                            <div class="reg-header">
+                                                <h2 style=" margin-bottom: 20px;">EQUIPMENT TO BE FINANCED</h2>
+                                            </div>
+
+
+                                            <div class="row">
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Quantity" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="YEAR, Manufacture, Model" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="S Requested" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Terms" class="form-control margin-bottom-20">
+                                                </div>
+                                            </div>
+
+
+                                            <div class="row">
+
+                                                <div class="col-sm-12">
+
+                                                    <div class="col-sm-3">
+                                                        <label>
+                                                            <input type="checkbox"> Replacement
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-sm-3">
+                                                        <label>
+                                                            <input type="checkbox"> Lease
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-sm-3">
+                                                        <label>
+                                                            <input type="checkbox"> Loan
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-sm-3">
+                                                        <label>
+                                                            <input type="checkbox"> Expansion
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="container content">
+                                <div class="row">
+                                    <div class="col-md-12 col-centered col-md-offset-3 col-sm-8 col-sm-offset-2">
+                                        <form class="reg-page">
+                                            <div class="reg-header">
+                                                <h2 style=" margin-bottom: 20px;">INSURANCE INFORMATION</h2>
+                                            </div>
+
+
+                                            <div class="row">
+                                                <div class="col-sm-6">
+
+                                                    <input type="password" placeholder="Insurance Company Name (Liability Physical Damage)" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Agent" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Telephone #" class="form-control margin-bottom-20">
+                                                </div>
+
+                                            </div>
+
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="container content">
+                                <div class="row">
+                                    <div class="col-md-12 col-centered col-md-offset-3 col-sm-8 col-sm-offset-2">
+                                        <form class="reg-page">
+                                            <div class="reg-header">
+                                                <h2 style=" margin-bottom: 20px;">CREDIT REFERENCES</h2>
+                                            </div>
+
+
+                                            <div class="row">
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Bank Name" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Account Number(s)" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Contact" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Telephone #" class="form-control margin-bottom-20">
+                                                </div>
+
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    <input type="password" placeholder="Bank Name" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Account Number(s)" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Contact" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Telephone #" class="form-control margin-bottom-20">
+                                                </div>
+
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    <input type="password" placeholder="Finance Company Name" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Account Number(s)" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Contact" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Telephone #" class="form-control margin-bottom-20">
+                                                </div>
+
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    <input type="password" placeholder="Finance Company Name" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Account Number(s)" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Contact" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Telephone #" class="form-control margin-bottom-20">
+                                                </div>
+
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    <input type="password" placeholder="Finance Company Name" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Account Number(s)" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Contact" class="form-control margin-bottom-20">
+                                                </div>
+                                                <div class="col-sm-3">
+
+                                                    <input type="password" placeholder="Telephone #" class="form-control margin-bottom-20">
+                                                </div>
+
+                                            </div>
+
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="container content">
+                                <div class="row">
+                                    <div class="col-md-12 col-centered col-md-offset-3 col-sm-8 col-sm-offset-2">
+                                        <form class="reg-page">
+
+                                            <textarea rows="8" name="message" placeholder="Company History/ Information" id="message" class="form-control"></textarea>
+
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="container content">
+                                <div class="row">
+                                    <div class="col-md-12 col-centered col-md-offset-3 col-sm-8 col-sm-offset-2">
+                                        <form class="reg-page">
+
+                                            <textarea rows="8" name="message" placeholder="Reason For Acquisition" id="message" class="form-control"></textarea>
+
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button id="activate-step-3" class="btn btn-primary btn-lg">Next</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row setup-content" id="step-3">
+                    <div class="col-xs-12" id="selectinventory">
+                        <div class="col-md-12 well text-center">
+
+
+                            <div class="row">
+                                <div class="col-sm-3">
+
+
+                                    <div class="product-img">
+                                        <a href="shop-ui-inner.html"><img class="full-width img-responsive" src="assets/images/inventory 1.png" alt=""></a>
+
+                                    </div>
+                                    <div class="product-description product-description-brd">
+                                        <div class="overflow-h margin-bottom-5">
+                                            <div class="pull-left">
+                                                <h4 class="title-price"><a href="shop-ui-inner.html">2015 MCI J4500</a></h4>
+
+                                            </div>
+                                            <div class="product-price">
+                                                <span class="title-price">$375,999.00 Sale</span>
+                                            </div>
+                                        </div>
+                                        <ul class="list-inline product-ratings">
+                                            <li><i class="rating-selected fa fa-star"></i></li>
+                                            <li><i class="rating-selected fa fa-star"></i></li>
+                                            <li><i class="rating-selected fa fa-star"></i></li>
+                                            <li><i class="rating fa fa-star"></i></li>
+                                            <li><i class="rating fa fa-star"></i></li>
+                                            <li class="like-icon"><a data-original-title="Add to wishlist" data-toggle="tooltip" data-placement="left" class="tooltips" href="#"><i class="fa fa-heart"></i></a></li>
+                                        </ul>
+                                    </div>
+
+                                </div>
+                                <div class="col-sm-3">
+
+
+                                    <div class="product-img">
+                                        <a href="shop-ui-inner.html"><img class="full-width img-responsive" src="assets/images/inventory 7.png" alt=""></a>
+
+                                    </div>
+                                    <div class="product-description product-description-brd">
+                                        <div class="overflow-h margin-bottom-5">
+                                            <div class="pull-left">
+                                                <h4 class="title-price"><a href="shop-ui-inner.html">2017 MCI J4500</a></h4>
+
+                                            </div>
+                                            <div class="product-price">
+                                                <span class="title-price">$437,900.00 Sale</span>
+
+                                            </div>
+                                        </div>
+                                        <ul class="list-inline product-ratings">
+                                            <li><i class="rating-selected fa fa-star"></i></li>
+                                            <li><i class="rating-selected fa fa-star"></i></li>
+                                            <li><i class="rating-selected fa fa-star"></i></li>
+                                            <li><i class="rating fa fa-star"></i></li>
+                                            <li><i class="rating fa fa-star"></i></li>
+                                            <li class="like-icon"><a data-original-title="Add to wishlist" data-toggle="tooltip" data-placement="left" class="tooltips" href="#"><i class="fa fa-heart"></i></a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+
+
+                                    <div class="product-img">
+                                        <a href="shop-ui-inner.html"><img class="full-width img-responsive" src="assets/images/inventory 6.png" alt=""></a>
+
+
+                                    </div>
+                                    <div class="product-description product-description-brd">
+                                        <div class="overflow-h margin-bottom-5">
+                                            <div class="pull-left">
+                                                <h4 class="title-price"><a href="shop-ui-inner.html">2008 Setra S417</a></h4>
+
+                                            </div>
+                                            <div class="product-price">
+                                                <span class="title-price">$130,000.00 Sale</span>
+                                            </div>
+                                        </div>
+                                        <ul class="list-inline product-ratings">
+                                            <li><i class="rating-selected fa fa-star"></i></li>
+                                            <li><i class="rating-selected fa fa-star"></i></li>
+                                            <li><i class="rating-selected fa fa-star"></i></li>
+                                            <li><i class="rating fa fa-star"></i></li>
+                                            <li><i class="rating fa fa-star"></i></li>
+                                            <li class="like-icon"><a data-original-title="Add to wishlist" data-toggle="tooltip" data-placement="left" class="tooltips" href="#"><i class="fa fa-heart"></i></a></li>
+                                        </ul>
+                                    </div>
+
+                                </div>
+                                <div class="col-sm-3">
+
+
+                                    <div class="product-img">
+                                        <a href="shop-ui-inner.html"><img class="full-width img-responsive" src="assets/images/inventory 8.png" alt=""></a>
+
+
+                                    </div>
+                                    <div class="product-description product-description-brd">
+                                        <div class="overflow-h margin-bottom-5">
+                                            <div class="pull-left">
+                                                <h4 class="title-price"><a href="shop-ui-inner.html">2010 Volvo 9700</a></h4>
+
+                                            </div>
+                                            <div class="product-price">
+                                                <span class="title-price">$125,000.00 Sale</span>
+                                            </div>
+                                        </div>
+                                        <ul class="list-inline product-ratings">
+                                            <li><i class="rating-selected fa fa-star"></i></li>
+                                            <li><i class="rating-selected fa fa-star"></i></li>
+                                            <li><i class="rating-selected fa fa-star"></i></li>
+                                            <li><i class="rating fa fa-star"></i></li>
+                                            <li><i class="rating fa fa-star"></i></li>
+                                            <li class="like-icon"><a data-original-title="Add to wishlist" data-toggle="tooltip" data-placement="left" class="tooltips" href="#"><i class="fa fa-heart"></i></a></li>
+                                        </ul>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <a href="javascript:LoadForm()" class="btn btn-primary btn-lg" style=" margin-top: 30px;">Skip</a>
+
+
+                        </div>
+                    </div>
+
+                    <button id="activate-step-4" class="btn btn-primary btn-lg hidden">Next</button>
+                </div>
+                <div class="row setup-content" id="step-4">
+                    <div class="col-xs-12 well text-center">
+
+
+                        <h3 class="text-center">Do you need the vehicle to be delivered?</h3>
+                        <div class="col-md-2 col-centered">
+                            <div class="form-group">
+
+                                <div class="row">
+
+                                    <div class="col-sm-12">
+
+                                        <div class="col-sm-4">
+                                            <label>
+                                                <input type="checkbox"> Yes
+                                            </label>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <label>
+                                                <input type="checkbox"> No
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <img src="~/assets/img/30.gif" id="gif" style="display: block; margin: 0 auto; visibility: hidden;">
+                    <button id="SubmitBuyer" class="btn btn-primary btn-lg">Next</button>
+                </div>
+
+            }
+
+        </div>
+    </div>
+        <div style="display:none">
+            <div id="skipform">
+                <div class="col-md-12 well text-center">
+
+                    <div class="col-md-6 col-centered">
+                        <form class="reg-page">
+                            <div class="reg-header">
+
+                            </div>
+                            <input type="text" placeholder="Make*" class="form-control margin-bottom-20">
+
+                            <input type="text" placeholder="Model*" class="form-control margin-bottom-20">
+
+                            <input type="text" placeholder="Miles*" class="form-control margin-bottom-20">
+
+                            <input type="text" placeholder="Sales price*" class="form-control margin-bottom-20">
+
+                            <h2>Seller's Information</h2>
+                            <input type="text" placeholder="Name Of Contact*" class="form-control margin-bottom-20">
+
+                            <input type="text" placeholder="Number*" class="form-control margin-bottom-20">
+
+                            <input type="text" placeholder="Email*" class="form-control margin-bottom-20">
+
+                            <hr>
+
+                        </form>
+                    </div>
+
+
+
+                </div>
+
+
+            </div>
+        </div>
+
+    </div><!--/wrapper-->
+
+<script>
+    $("#SubmitBuyer").click(function (e) {
+        {
+            debugger;
+            e.preventDefault();
+
+
+            //var fileUpload = $("#files").get(0);
+            //var file = $("#files").get(0).files;
+
+            var data = $("#BuyerRegForm").get(0);
+            var formData = new FormData(data);
+
+
+            //for (var i = 0; i < file.length; i++) {
+            //    formData.append("files", file[i]);
+            //}
+            //var email = $("#Email").val();
+
+
+            // formData.append("model", JSON.stringify(data));
+
+            $('#gif').css('visibility', 'visible');
+            $.ajax({
+                url: "/Account/Register", //you can get also action attribute from form using form.attr('action')
+                type: 'POST',
+                datatype: "html",
+                contentType: false, // Not to set any content header
+                processData: false,
+                data: formData,
+            }).done(function (result) {
+                
+               // alert(result);
+                if (result.includes("validation-summary-errors")) {
+                    $('#gif').css('visibility', 'hidden');
+                    $("#errorsValidation").html(result);
+                    $("#errorsValidation").attr("tabindex", -1).focus();
+                    // $("#errorsValidation").scrollIntoView();
+                    $("#errorsValidation").animate({ scrollTop: 0 }, "slow");
+                }
+                else {
+                    
+                    $("#sucessMessageContainer").html('<div class="container"><div class="row"><div class="row"> <div class="col-md-12 col-centered text-center">   <h2>Great!</h2>   <p>We have sent you an email. Follow the link in your email to activate your account. Did not get email? Try checking your spam folder.</p>     <a href="/Account/Login" class="btn-u">Log in</a>  </div>    </div> </div>    </div>');
+                    $("html, body").animate({ scrollTop: 0 }, "slow");
+                }
+                //alert(results.values.Errors);
+                $('#gif').css('visibility', 'hidden');
+            });
+        }
+    });
+
+
+</script>
+
+<script>
+    function LoadForm() {
+        debugger;
+        var content = document.getElementById("skipform").innerHTML;
+
+        document.getElementById("selectinventory").innerHTML = content;
+        $("#activate-step-4").removeClass("hidden");
+    }
+
+</script>
+
+<!-- JS Global Compulsory -->
+<script src="~/assets/plugins/jquery/jquery.min.js"></script>
+<script>
+
+    "use strict"
+    jQuery(document).ready(function () {
+
+        var navListItems = $('ul.setup-panel li a'),
+            allWells = $('.setup-content');
+
+        allWells.hide();
+
+        navListItems.click(function (e) {
+            e.preventDefault();
+            var $target = $($(this).attr('href')),
+                $item = $(this).closest('li');
+
+            if (!$item.hasClass('disabled')) {
+                navListItems.closest('li').removeClass('active');
+                $item.addClass('active');
+                allWells.hide();
+                $target.show();
+            }
+        });
+
+        $('ul.setup-panel li.active a').trigger('click');
+
+        // DEMO ONLY //
+        $('#activate-step-2').on('click', function (e) {
+            $('ul.setup-panel li:eq(1)').removeClass('disabled');
+            $('ul.setup-panel li a[href="#step-2"]').trigger('click');
+            $(this).remove();
+        })
+
+        $('#activate-step-3').on('click', function (e) {
+            $('ul.setup-panel li:eq(2)').removeClass('disabled');
+            $('ul.setup-panel li a[href="#step-3"]').trigger('click');
+            $(this).remove();
+        })
+
+        $('#activate-step-4').on('click', function (e) {
+            $('ul.setup-panel li:eq(3)').removeClass('disabled');
+            $('ul.setup-panel li a[href="#step-4"]').trigger('click');
+            $(this).remove();
+        })
+
+        $('#activate-step-5').on('click', function (e) {
+            $('ul.setup-panel li:eq(4)').removeClass('disabled');
+            $('ul.setup-panel li a[href="#step-5"]').trigger('click');
+            $(this).remove();
+        })
+    });
+
+
+
+
+</script>

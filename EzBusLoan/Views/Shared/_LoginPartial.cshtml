@@ -1,0 +1,36 @@
+﻿@using Microsoft.AspNet.Identity
+@using Microsoft.AspNet.Identity.EntityFramework;
+@using EzBusLoan.Models
+@*@model LoginViewModel*@
+
+
+
+@if (Request.IsAuthenticated)
+{
+    var manager = new UserManager<ApplicationUser>(new UserStore<ApplicationUser>(new ApplicationDbContext()));
+    var user = manager.FindById(User.Identity.GetUserId());
+    using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm", @class = "navbar-right" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <ul class="list-inline right-topbar pull-right">
+            <li>
+                @Html.ActionLink("Hi " + user.FirstName + "!", "Index", "Manage", routeValues: null, htmlAttributes: new { title = "Manage" })
+            </li>
+            <li><a href="javascript:document.getElementById('logoutForm').submit()">Log out</a></li>
+        </ul>
+    }
+}
+else
+{
+    @*<ul class="nav navbar-nav navbar-right">
+            <li>@Html.ActionLink("Register", "Register", "Account", routeValues: null, htmlAttributes: new { id = "registerLink" })</li>
+            <li>@Html.ActionLink("Log in", "Login", "Account", routeValues: null, htmlAttributes: new { id = "loginLink" })</li>
+        </ul>*@
+    <ul class="list-inline right-topbar pull-right">
+        <li><a href="#">Account</a></li>
+        <li><a href="shop-ui-add-to-cart.html">Wishlist (0)</a></li>
+        <li><a href="/Account/Login">Login</a> | <a href="/Account/Register">Register</a></li>
+        <li><i class="search fa fa-search search-button"></i></li>
+    </ul>
+}
